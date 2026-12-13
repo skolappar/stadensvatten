@@ -22,7 +22,6 @@ window.__ROST = {
  "Nivå 2. Återvinning. Sakerna vi lämnar kan bli nya saker. Vilket svar stämmer?": "facc844bf2",
  "Inte riktigt. Tänk på att materialet kan smältas om eller rötas, och att farligt avfall aldrig hör i soppåsen.": "4647a7e7cd",
  "Vad händer med glasflaskan du lämnar till återvinning?": "6350ab6a0a",
- "Rätt! Glasket krossas och smälts om i ugnen och blir nya burkar och flaskor. Det går att göra om och om igen utan att glaset blir sämre.": "cb6e84b38d",
  "Glaset smälts om och blir nytt glas. Det kan återvinnas hur många gånger som helst.": "33b4c77907",
  "Vad gör man med matavfallet som sorteras?": "f57c20fc15",
  "Rätt! I en rötkammare bryter bakterier ner matresterna utan syre. Då bildas biogas som kan bli bränsle och el, och resten blir näring som bönderna använder.": "93ba2e97d5",
@@ -52,5 +51,6 @@ window.__ROST = {
  "Soporna grävdes ner eller brann på en öppen tipp. Det skadade miljön.": "c49c2e234e",
  "Varför återvinner vi mer i dag än förr?": "3ae28a2046",
  "Rätt! Fler människor och mer förpackningar ger mycket mer avfall. Samtidigt vet vi att material och energi inte räcker för evigt, och att tippar skadar miljön. Därför sorterar vi.": "0640aa5224",
- "Vi är fler som gör mer avfall, och vi vet att materialen tar slut. Därför sorterar vi.": "d77c3dc70f"
+ "Vi är fler som gör mer avfall, och vi vet att materialen tar slut. Därför sorterar vi.": "d77c3dc70f",
+ "Rätt! Glaset krossas och smälts om i ugnen och blir nya burkar och flaskor. Det går att göra om och om igen utan att glaset blir sämre.": "93778a5e9f"
 };

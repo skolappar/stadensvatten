@@ -78,7 +78,8 @@ function gnista(x, y, s) {
 
 function text(t, x, y, storlek, farg, justering) {
   ctx.fillStyle = farg || '#2C2A26';
-  ctx.font = '700 ' + Math.round(storlek) + 'px system-ui, sans-serif';
+  /* never smaller than 12 px, so the labels can be read on a phone too */
+  ctx.font = '700 ' + Math.round(Math.max(12, storlek)) + 'px system-ui, sans-serif';
   ctx.textAlign = justering || 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(t, x, y);
@@ -121,7 +122,7 @@ function ritaVatten(w, h) {
   /* rör sjö -> verk */
   ctx.strokeStyle = '#6E9AAE'; ctx.lineWidth = Math.max(5, u * 0.016);
   ctx.beginPath(); ctx.moveTo(w * 0.25, sjoY + h * 0.12); ctx.lineTo(vx, sjoY + h * 0.12); ctx.lineTo(vx, vy + vh * 0.7); ctx.stroke();
-  text('vattenverk', vx + vw / 2, vy + vh + h * 0.075, u * 0.037, '#3E4A42');
+  text('vattenverk', vx + vw / 2, vy + vh * 0.55, u * 0.037, '#3E4A42');
 
   /* vattentorn */
   const tx = w * 0.60, tw = w * 0.10, ty = h * 0.30;
@@ -132,7 +133,7 @@ function ritaVatten(w, h) {
   ctx.ellipse(tx + tw / 2, ty + h * 0.10, tw * 0.62, h * 0.10, 0, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#8FB3C4';
   ctx.beginPath(); ctx.ellipse(tx + tw / 2, ty + h * 0.045, tw * 0.62, h * 0.055, 0, 0, Math.PI * 2); ctx.fill();
-  text('vattentorn', tx + tw / 2, h * 0.86, u * 0.037, '#3E4A42');
+  text('vattentorn', tx + tw / 2, h * 0.815, u * 0.037, '#3E4A42');
   /* rör verk -> torn */
   ctx.strokeStyle = '#6E9AAE'; ctx.lineWidth = Math.max(5, u * 0.016);
   ctx.beginPath(); ctx.moveTo(vx + vw, vy + vh * 0.4); ctx.lineTo(tx + tw / 2, vy + vh * 0.4); ctx.lineTo(tx + tw / 2, ty + h * 0.16); ctx.stroke();
@@ -159,7 +160,7 @@ function ritaVatten(w, h) {
 
   /* avlopp: ned från huset till reningsverket längst ner till höger */
   ctx.strokeStyle = '#9C8F7E'; ctx.lineWidth = Math.max(5, u * 0.016);
-  ctx.beginPath(); ctx.moveTo(hx + hw * 0.30, hy + hh); ctx.lineTo(hx + hw * 0.30, h * 0.90); ctx.lineTo(w * 0.60, h * 0.90); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(hx + hw * 0.30, hy + hh); ctx.lineTo(hx + hw * 0.30, h * 0.90); ctx.lineTo(w * 0.56, h * 0.90); ctx.stroke();
   const rx = w * 0.40, ry = h * 0.84;
   ctx.fillStyle = '#FFFDF8'; ctx.strokeStyle = '#C9B9A6'; ctx.lineWidth = 2.5;
   ctx.beginPath(); ctx.roundRect(rx, ry, w * 0.16, h * 0.12, u * 0.02); ctx.fill(); ctx.stroke();
@@ -227,12 +228,13 @@ function ritaAtervinning(w, h) {
   });
   /* återvinningens pil */
   ctx.strokeStyle = '#6E7F4E'; ctx.lineWidth = Math.max(3, u * 0.010); ctx.lineCap = 'round';
-  const ax = w * 0.5, ay = h * 0.20, ar = Math.min(w * 0.30, h * 0.22);
+  /* en liten pil överst, ovanför sakerna, med texten bredvid */
+  const ar = Math.min(w * 0.035, h * 0.065), ax = w * 0.5 - u * 0.16, ay = h * 0.11;
   ctx.beginPath(); ctx.arc(ax, ay, ar, Math.PI * 0.15, Math.PI * 1.55); ctx.stroke();
   const ex = ax + ar * Math.cos(Math.PI * 1.55), ey = ay + ar * Math.sin(Math.PI * 1.55);
-  ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex - u * 0.028, ey - u * 0.014);
-  ctx.moveTo(ex, ey); ctx.lineTo(ex + u * 0.010, ey + u * 0.030); ctx.stroke();
-  text('blir nya saker', ax, ay + ar + h * 0.035, u * 0.036, '#4F5F3A');
+  ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex - u * 0.020, ey - u * 0.010);
+  ctx.moveTo(ex, ey); ctx.lineTo(ex + u * 0.006, ey + u * 0.020); ctx.stroke();
+  text('blir nya saker', ax + ar + u * 0.03, ay, u * 0.036, '#4F5F3A', 'left');
 }
 
 /* Nivå 3: förr till vänster (brunn, utedass), nu till höger (kran, soptunna). */
@@ -328,7 +330,13 @@ function startaBild(tyst) {
   kk.className = '';
   const rad = $('#svar');
   rad.innerHTML = '';
-  u.svar.forEach(function (text, k) {
+  /* the cards in a new order every time: in data.js the right answer is often the first */
+  const ordning = u.svar.map(function (_, k) { return k; });
+  for (let j = ordning.length - 1; j > 0; j--) {
+    const r = Math.floor(Math.random() * (j + 1)); const t = ordning[j]; ordning[j] = ordning[r]; ordning[r] = t;
+  }
+  ordning.forEach(function (k) {
+    const text = u.svar[k];
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'svar';
@@ -398,6 +406,7 @@ function tryck(k, b) {
 /* Nästa: rösten får läsa klart förklaringen tills eleven trycker. Ingen klocka går vidare. */
 function visaNasta() {
   $('#nastarad').hidden = false;
+  layout(); /* the Next row takes room from the scene: draw it again at its new size */
   layout();
   $('#nasta').scrollIntoView({ block: 'nearest' });
 }

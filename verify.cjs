@@ -13,7 +13,7 @@ const FACIT = [
   ['Genom avloppsröret till ett reningsverk', 'Rakt ut i närmaste sjö utan rening', 'Tillbaka upp i vattentornet'],
   ['Tar bort smuts och bakterier innan vattnet släpps ut', 'Färgar vattnet blått så att man ser att det är rent', 'Kokar allt vatten till dricksvatten igen'],
   ['Det kan täppa igen rören och störa reningen', 'Det gör vattnet för varmt', 'Det gör att toaletten spolar långsammare för alltid'],
-  ['Glasket smälts och blir nytt glas', 'Den läggs på tipp och blir jord efter ett år', 'Den blir mat till djuren på bondgården'],
+  ['Glaset smälts och blir nytt glas', 'Den läggs på tipp och blir jord efter ett år', 'Den blir mat till djuren på bondgården'],
   ['Det rötas och blir biogas och näring till åkern', 'Det läggs i en sjö för att bli fiskmat', 'Det eldas upp utan att någon använder energin'],
   ['Papperet blir nytt papper, och då behöver färre träd fällas', 'Papper måste ligga i frysen för att inte mögla', 'Papper får bara slängas på soptippen'],
   ['På en miljöstation eller i butikens farliga avfall', 'I soppåsen tillsammans med matresterna', 'I toaletten så att de spolas bort'],

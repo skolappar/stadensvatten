@@ -40,8 +40,8 @@
       fel1: 'Inte riktigt. Tänk på att materialet kan smältas om eller rötas, och att farligt avfall aldrig hör i soppåsen.',
       uppgifter: [
         { q: 'Vad händer med glasflaskan du lämnar till återvinning?',
-          svar: ['Glasket smälts och blir nytt glas', 'Den läggs på tipp och blir jord efter ett år', 'Den blir mat till djuren på bondgården'], ratt: 0,
-          bra: 'Rätt! Glasket krossas och smälts om i ugnen och blir nya burkar och flaskor. Det går att göra om och om igen utan att glaset blir sämre.',
+          svar: ['Glaset smälts och blir nytt glas', 'Den läggs på tipp och blir jord efter ett år', 'Den blir mat till djuren på bondgården'], ratt: 0,
+          bra: 'Rätt! Glaset krossas och smälts om i ugnen och blir nya burkar och flaskor. Det går att göra om och om igen utan att glaset blir sämre.',
           fel2: 'Glaset smälts om och blir nytt glas. Det kan återvinnas hur många gånger som helst.' },
         { q: 'Vad gör man med matavfallet som sorteras?',
           svar: ['Det rötas och blir biogas och näring till åkern', 'Det läggs i en sjö för att bli fiskmat', 'Det eldas upp utan att någon använder energin'], ratt: 0,
